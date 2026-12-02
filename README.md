@@ -16,6 +16,14 @@ validated on devices". This module adds the missing parts around it. It does not
 Version 0.1. iOS and Android, new architecture, Expo SDK 58 / React Native 0.88. Web is out of scope, because Tilawa
 already supports browsers.
 
+## Screenshots
+
+The example app on a Galaxy S23 Ultra (Android 17), with a live recitation:
+
+| Model loaded from storage | A skipped word caught | Microphone interrupted |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/ikismail/react-native-tilawa/main/docs/screenshots/model.png" width="260" alt="Model card: ready in 2.2 s, lite model on onnxruntime-react-native, passage picker"> | <img src="https://raw.githubusercontent.com/ikismail/react-native-tilawa/main/docs/screenshots/recite.png" width="260" alt="An-Nas recited live: the tracker followed to ayah 6, and the skipped word ٱلْخَنَّاسِ at 114:4:4 is marked and listed as a confirmed mistake"> | <img src="https://raw.githubusercontent.com/ikismail/react-native-tilawa/main/docs/screenshots/interruption.png" width="260" alt="Recite card after the app was backgrounded: the microphone was paused once for 6.2 s, words said then weren't checked"> |
+
 ## Install
 
 ```sh
@@ -173,7 +181,7 @@ locally, including clips with a skipped ayah.
 
 ## Status
 
-See [docs/verification.md](docs/verification.md) for what has been checked on which target, the benchmark numbers,
+See [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md) for what has been checked on which target, the benchmark numbers,
 and known issues.
 
 ## Attribution
