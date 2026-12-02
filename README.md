@@ -19,8 +19,9 @@ Version 0.1, [on npm](https://www.npmjs.com/package/react-native-tilawa). iOS an
 React Native 0.88. Web is out of scope, because Tilawa already supports browsers.
 
 **Tested on a real phone:** on a Galaxy S23 Ultra (Android 17), with live recitation, the model downloads and loads
-from storage, the tracker follows the reciter, mistakes are caught, and interruptions are reported. iOS has not been
-run on a device yet. Details: [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md).
+from storage, the tracker follows the reciter, mistakes are caught, and interruptions are reported. In the benchmark
+suite the lite model checks audio at a real-time factor of 0.25–0.42 on CPU (under the 0.5 target) and caught every
+skipped ayah with no false flags. iOS has not been run on a device yet. Details: [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md).
 
 ## Screenshots
 
