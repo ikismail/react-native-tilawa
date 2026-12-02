@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Android: the default providers are now `["cpu"]` instead of `["nnapi","cpu"]`. On a Galaxy S23 Ultra, NNAPI ran
+  at a real-time factor of 0.90–1.20 against 0.25–0.42 on CPU (docs/verification.md). Pass
+  `providers: ["nnapi","cpu"]` to get the old behaviour.
+- Example app: the benchmark pane runs a suite (throughput and real time on every test clip), scores caught skips and
+  false flags from the clip names, measures highlight lag, saves results to `bench-results.jsonl`, and can be driven
+  from `scripts/bench-android.sh`.
+
 ## 0.1.1 (2 December 2026)
 
 Docs only, no code changes.

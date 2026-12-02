@@ -20,6 +20,20 @@ const autorunPending = () => {
   }
 };
 
+/** Development: autorun.json can also pick the model setup, e.g. { "suite": true, "provider": "cpu", "threads": 4 }. */
+const autorunSetup = (): { provider?: ProviderChoice; threads?: number } => {
+  try {
+    if (!autorunPending()) return {};
+    const spec = JSON.parse(new File(Paths.document, 'autorun.json').textSync());
+    return {
+      provider: spec.provider === 'cpu' || spec.provider === 'platform' ? spec.provider : undefined,
+      threads: [1, 2, 4].includes(spec.threads) ? spec.threads : undefined,
+    };
+  } catch {
+    return {};
+  }
+};
+
 export default function App() {
   return (
     <SafeAreaProvider>
@@ -30,8 +44,9 @@ export default function App() {
 
 function Main() {
   const [tab, setTab] = useState<Tab>(() => (autorunPending() ? 'bench' : 'recite'));
-  const [providerChoice, setProviderChoice] = useState<ProviderChoice>('platform');
-  const [threads, setThreads] = useState(1);
+  const [setup] = useState(autorunSetup);
+  const [providerChoice, setProviderChoice] = useState<ProviderChoice>(setup.provider ?? 'platform');
+  const [threads, setThreads] = useState(setup.threads ?? 1);
   const providers = providerChoice === 'cpu' ? ['cpu'] : defaultProviders();
   const model = useTilawaModel({ tier: 'lite', providers, threads, withText: true });
 

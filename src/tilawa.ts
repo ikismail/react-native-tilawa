@@ -24,10 +24,16 @@ export function checkRuntime(): string[] {
   return missing;
 }
 
-/** Execution providers Tilawa's docs suggest per platform. `cpu` is always last as the fallback. */
+/**
+ * Execution providers per platform. `cpu` is always last as the fallback.
+ *
+ * Android uses plain CPU. On a Galaxy S23 Ultra (Android 17) the lite model ran at a real-time factor of 0.25–0.42
+ * on CPU and 0.90–1.20 with NNAPI (7 suites, docs/verification.md): NNAPI was 3–4 times slower, too slow to keep up
+ * with a reciter. NNAPI is also deprecated from Android 15. Pass `providers: ["nnapi", "cpu"]` to compare.
+ * iOS keeps CoreML, which has not been measured on a device yet.
+ */
 export function defaultProviders(): string[] {
   if (Platform.OS === 'ios') return ['coreml', 'cpu'];
-  if (Platform.OS === 'android') return ['nnapi', 'cpu'];
   return ['cpu'];
 }
 
@@ -48,7 +54,7 @@ export interface CreateNativeTilawaOptions
   tier?: TierName;
   /** Default: `createFileStorage()` in the app's document directory. */
   storage?: FileModelStorage;
-  /** ONNX execution providers. Default `defaultProviders()`: `["coreml","cpu"]` on iOS, `["nnapi","cpu"]` on Android. */
+  /** ONNX execution providers. Default `defaultProviders()`: `["coreml","cpu"]` on iOS, `["cpu"]` on Android. */
   providers?: string[];
   onProgress?: (p: NativeLoadProgress) => void;
 }

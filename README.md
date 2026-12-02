@@ -117,8 +117,10 @@ const finalEvents = await mic.stop();        // stops the mic, then session.end(
   every launch: when the cache is complete, it costs two `stat` calls.
 - `createFileStorage(directory?)`: a `NativeModelStorage` in `Documents/tilawa`. `pathOf(key)` returns a plain path.
 - `clearTilawaAssets()`: deletes the downloads.
-- `checkRuntime()` and `defaultProviders()`. The default providers are `["coreml","cpu"]` on iOS and `["nnapi","cpu"]`
-  on Android, as Tilawa's docs suggest. Pass `providers: ["cpu"]` to compare.
+- `checkRuntime()` and `defaultProviders()`. The default providers are `["coreml","cpu"]` on iOS and `["cpu"]` on
+  Android. On a Galaxy S23 Ultra, NNAPI was 3–4 times slower than plain CPU and could not keep up with a reciter (see
+  [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md)). Pass
+  `providers: ["nnapi","cpu"]` to compare.
 
 Downloads use HTTP range requests in 4 MB chunks. Each finished chunk is appended to a `.partial` file on disk, so a
 killed app resumes where it stopped. When all the bytes are in, the file's length and sha256 are checked against
@@ -171,9 +173,20 @@ Audio reaches JS as base64-encoded Float32 in each event, about 8.5 KB per 100 m
 `example/` lets you pick a Juz 30 surah and recite, and shows the live position (highlighting the current word) and
 the mistakes. Its **Benchmark** tab measures:
 
-- **Throughput**: real-time factor, push time p50/p95, CPU and memory.
-- **Latency**: real-time playback, measuring the time to a confirmed mistake and the word-highlight lag.
-- **Battery**: a loop of N minutes with the screen on.
+- **Throughput**: real-time factor, push time p50/p95/max, CPU and memory.
+- **Latency**: real-time playback, measuring the time to a confirmed mistake and the word-highlight lag (overall, in
+  the first 10 seconds, and at the end). Clips named `…_skip<ayah>` must have that ayah caught; `…_clean` clips must
+  have no flags.
+- **Battery**: a loop of N minutes with the screen on. Unplug the phone first, or the drop means nothing.
+- **Run suite**: throughput, then latency, on every clip, with one verdict against a real-time factor of 0.5.
+
+To run the suite on an Android phone from a shell and get a table of the results:
+
+```sh
+cd example
+scripts/bench-android.sh              # suite, about 3 minutes; results in bench-results/
+scripts/bench-android.sh battery 10   # 10-minute battery run (use wireless debugging, unplugged)
+```
 
 ```sh
 cd example

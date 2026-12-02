@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 export const colors = {
   bg: '#f4f1ea',
@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
   chipText: { fontSize: 13, color: colors.ink },
   small: { fontSize: 12, color: colors.muted },
   body: { fontSize: 14, color: colors.ink },
-  mono: { fontFamily: 'Menlo', fontSize: 11, color: colors.ink },
+  mono: { fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace', fontSize: 11, color: colors.ink },
   meterTrack: { height: 8, borderRadius: 4, backgroundColor: colors.line, overflow: 'hidden' },
   meterFill: { height: 8 },
 });
