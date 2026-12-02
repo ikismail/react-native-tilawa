@@ -1,5 +1,7 @@
 # react-native-tilawa
 
+[![npm](https://img.shields.io/npm/v/react-native-tilawa)](https://www.npmjs.com/package/react-native-tilawa) [![license](https://img.shields.io/npm/l/react-native-tilawa)](https://github.com/ikismail/react-native-tilawa/blob/main/LICENSE)
+
 An Expo module that makes [Tilawa](https://github.com/yazinsai/tilawa) (`@tilawa/core`, offline Quran recitation
 checking) usable in React Native apps. Tilawa's own React Native entry, `@tilawa/core/react-native`, works without a
 microphone helper, keeps the model in memory, and needs manual build fixes. Its docs mark it "Experimental, not yet
@@ -13,8 +15,12 @@ validated on devices". This module adds the missing parts around it. It does not
 | Needs `BigInt64Array`; providers per platform | A runtime check with a clear error, and provider defaults per platform |
 | No React API | `useTilawaModel`, `useMicrophone`, `useMemorizationSession` |
 
-Version 0.1. iOS and Android, new architecture, Expo SDK 58 / React Native 0.88. Web is out of scope, because Tilawa
-already supports browsers.
+Version 0.1, [on npm](https://www.npmjs.com/package/react-native-tilawa). iOS and Android, new architecture, Expo SDK 58 /
+React Native 0.88. Web is out of scope, because Tilawa already supports browsers.
+
+**Tested on a real phone:** on a Galaxy S23 Ultra (Android 17), with live recitation, the model downloads and loads
+from storage, the tracker follows the reciter, mistakes are caught, and interruptions are reported. iOS has not been
+run on a device yet. Details: [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md).
 
 ## Screenshots
 
