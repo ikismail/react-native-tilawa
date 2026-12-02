@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2 December 2026)
+
+Docs only, no code changes.
+
+- README: npm and licence badges, and what has been tested on a real phone (Galaxy S23 Ultra, Android 17; not yet
+  on an iOS device).
+
 ## 0.1.0 (2 December 2026)
 
 First release.
