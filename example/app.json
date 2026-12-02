@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Tilawa Example",
+    "slug": "react-native-tilawa-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "expo.modules.tilawa.example"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "expo.modules.tilawa.example"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "experiments": {
+      "autolinkingModuleResolution": true
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "../app.plugin.js",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to listen to your recitation so it can follow along and point out mistakes."
+        }
+      ]
+    ]
+  }
+}

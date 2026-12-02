@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["TilawaModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.tilawa.TilawaModule"]
+  }
+}
