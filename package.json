@@ -1,6 +1,6 @@
 {
   "name": "react-native-tilawa",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Expo / React Native companion for Tilawa (offline Quran recitation checking): native mic streaming, persistent model storage, ORT build fixes and React hooks",
   "repository": {
     "type": "git",

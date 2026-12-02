@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (3 December 2026)
 
 - Android: the default providers are now `["cpu"]` instead of `["nnapi","cpu"]`. On a Galaxy S23 Ultra, NNAPI ran
   at a real-time factor of 0.90–1.20 against 0.25–0.42 on CPU (docs/verification.md). Pass
