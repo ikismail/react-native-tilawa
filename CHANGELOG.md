@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (3 December 2026)
+
+- Config plugin, Android fix 5: `libonnxruntimejsi.so` is now built with 16 KB pages
+  (`-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` for ORT's CMake build). It was the only native library in an app's APK
+  that wasn't 16 KB-aligned, which Google Play requires for apps targeting Android 15+, and Android 16+ phones warned
+  about it on launch. Applied only while ORT's build doesn't ask for 16 KB pages itself; `ort.android16KbPages` forces
+  it on or off. Run `npx expo prebuild` again after upgrading.
+
 ## 0.2.0 (3 December 2026)
 
 - Android: the default providers are now `["cpu"]` instead of `["nnapi","cpu"]`. On a Galaxy S23 Ultra, NNAPI ran
