@@ -11,7 +11,7 @@ validated on devices". This module adds the missing parts around it. It does not
 | --- | --- |
 | No microphone helper | Native capture (iOS AVAudioEngine, Android AudioRecord) that streams mono Float32 at 16 kHz to JS. Echo cancellation, noise suppression and AGC are off, as in Tilawa's web `listen()`. Includes an input level in dBFS, a noise-floor estimate, and interruption and route-change handling. |
 | The model is kept in memory, so it downloads on every launch | A persistent `storage` (expo-file-system) with `size` and `pathOf`, so a cached model loads from its file and never crosses into JS. Downloads resume after an interruption and are checked with sha256 natively. |
-| `onnxruntime-react-native` 1.24.3 needs four build fixes | A config plugin that applies all four. Each fix checks for its problem first, so it switches itself off once upstream fixes it. |
+| `onnxruntime-react-native` 1.24.3 needs four build fixes, and a fifth for Google Play | A config plugin that applies all five. Each fix checks for its problem first, so it switches itself off once upstream fixes it. |
 | Needs `BigInt64Array`; providers per platform | A runtime check with a clear error, and provider defaults per platform |
 | No React API | `useTilawaModel`, `useMicrophone`, `useMemorizationSession` |
 
@@ -65,8 +65,9 @@ This needs a development build. Expo Go won't work, because the module and ONNX 
 | 2. `OnnxruntimeModule.mm` uses `RCTCxxBridge`, which RN 0.88 no longer declares: a one-class header is force-included into that pod | iOS | ORT's source uses `RCTCxxBridge` and React Native no longer declares it | `ort.iosCxxBridgeShim` |
 | 3. Gradle 9 removed `VersionNumber`, and ORT resolves `onnxruntime-android:latest.integration`: the plugin shims the class and pins Android ORT to the JS package's version | Android | ORT's `build.gradle` uses either | `ort.androidGradle` |
 | 4. Expo autolinking skips ORT because of its legacy `unimodule.json`: the plugin registers `OnnxruntimePackage` in `MainApplication` | Android | ORT ships `unimodule.json` | `ort.androidRegisterPackage` |
+| 5. Google Play requires 16 KB page alignment for Android 15+, and ORT's `libonnxruntimejsi.so` is linked with 4 KB pages on NDK r27: the plugin passes `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` to ORT's CMake build | Android | ORT's build doesn't already ask for 16 KB pages | `ort.android16KbPages` |
 
-The fixes come from Tilawa's [support matrix](https://github.com/yazinsai/tilawa/blob/main/docs/support.md#building-onnxruntime-react-native-1243).
+Fixes 1–4 come from Tilawa's [support matrix](https://github.com/yazinsai/tilawa/blob/main/docs/support.md#building-onnxruntime-react-native-1243).
 The plugin also sets `NSMicrophoneUsageDescription` and `RECORD_AUDIO`. During `prebuild` it logs which fixes it applied.
 
 ## Usage

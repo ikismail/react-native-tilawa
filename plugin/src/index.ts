@@ -5,6 +5,7 @@
  * - The four fixes `onnxruntime-react-native` 1.24.3 needs to build and load on React Native 0.88 / Expo SDK 58, as
  *   documented in Tilawa's docs/support.md ("Building onnxruntime-react-native 1.24.3"). Tilawa's reference app applies
  *   them from its own `plugins/with-ort.js`; this plugin does the same, without patching node_modules.
+ * - A fifth, for Google Play: build ORT's JSI library with 16 KB-aligned pages.
  *
  * Every fix defaults to "auto": it is applied only while the installed packages still show the problem, so each one
  * switches itself off once upstream fixes it. Pass `true` to force a fix on, or `false` to turn it off.
@@ -35,6 +36,8 @@ export interface TilawaPluginProps {
     androidGradle?: Toggle;
     /** Fix 4, Android: register `OnnxruntimePackage`, which Expo autolinking leaves out because of `unimodule.json`. */
     androidRegisterPackage?: Toggle;
+    /** Fix 5, Android: build `libonnxruntimejsi.so` 16 KB page-aligned, which Google Play requires for Android 15+. */
+    android16KbPages?: Toggle;
   };
 }
 
@@ -82,6 +85,7 @@ export function detectOrtNeeds(projectRoot: string) {
     : true;
 
   const gradle = readIfExists(path.join(ortDir, 'android', 'build.gradle')) ?? '';
+  const cmake = readIfExists(path.join(ortDir, 'android', 'CMakeLists.txt')) ?? '';
 
   return {
     ortVersion,
@@ -90,6 +94,8 @@ export function detectOrtNeeds(projectRoot: string) {
     androidVersionNumber: /\bVersionNumber\b/.test(gradle),
     androidFloatingOrt: /onnxruntime-android[^"']*:latest\.integration/.test(gradle),
     androidRegisterPackage: fs.existsSync(path.join(ortDir, 'unimodule.json')),
+    // NDK r27 (React Native 0.88's) still links with 4 KB pages unless asked; ORT's build doesn't ask.
+    android16KbPages: !/ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES|max-page-size=16384/.test(gradle + cmake),
   };
 }
 
@@ -178,20 +184,29 @@ const withAndroidOrtFixes: ConfigPlugin<TilawaPluginProps> = (config, props) => 
   config = withProjectBuildGradle(config, (config) => {
     const needs = detectOrtNeeds(config.modRequest.projectRoot);
     if (!needs || config.modResults.language !== 'groovy') return config;
-    const apply = on(props.ort?.androidGradle, needs.androidVersionNumber || needs.androidFloatingOrt);
+    const gradleFix = on(props.ort?.androidGradle, needs.androidVersionNumber || needs.androidFloatingOrt);
+    const pages = on(props.ort?.android16KbPages, needs.android16KbPages);
     const lines: string[] = [];
-    if (apply) {
-      lines.push(`subprojects { p ->`, `  if (p.name == '${ORT}') {`);
+    if (gradleFix || pages) lines.push(`subprojects { p ->`, `  if (p.name == '${ORT}') {`);
+    if (gradleFix) {
       if (props.ort?.androidGradle === true || needs.androidVersionNumber) {
         lines.push(`    p.ext.VersionNumber = org.gradle.util.internal.VersionNumber`);
       }
       lines.push(
-        `    p.configurations.configureEach { resolutionStrategy.force 'com.microsoft.onnxruntime:onnxruntime-android:${needs.ortVersion}' }`,
-        `  }`,
-        `}`
+        `    p.configurations.configureEach { resolutionStrategy.force 'com.microsoft.onnxruntime:onnxruntime-android:${needs.ortVersion}' }`
       );
       log(`Android fix 3: Gradle 9 VersionNumber, onnxruntime-android pinned to ${needs.ortVersion}`);
     }
+    if (pages) {
+      // Runs when ORT applies the Android plugin, before its own android {} block, whose arguments add to this one.
+      lines.push(
+        `    p.plugins.withId('com.android.library') {`,
+        `      p.android.defaultConfig.externalNativeBuild.cmake.arguments '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'`,
+        `    }`
+      );
+      log('Android fix 5: libonnxruntimejsi.so built with 16 KB pages');
+    }
+    if (gradleFix || pages) lines.push(`  }`, `}`);
     config.modResults.contents = mergeContents({
       src: config.modResults.contents,
       tag: 'react-native-tilawa-ort-gradle',
