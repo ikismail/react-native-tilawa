@@ -15,7 +15,7 @@ validated on devices". This module adds the missing parts around it. It does not
 | Needs `BigInt64Array`; providers per platform | A runtime check with a clear error, and provider defaults per platform |
 | No React API | `useTilawaModel`, `useMicrophone`, `useMemorizationSession` |
 
-Version 0.1, [on npm](https://www.npmjs.com/package/react-native-tilawa). iOS and Android, new architecture, Expo SDK 58 /
+Version 0.2, [on npm](https://www.npmjs.com/package/react-native-tilawa). iOS and Android, new architecture, Expo SDK 58 /
 React Native 0.88. Web is out of scope, because Tilawa already supports browsers.
 
 **Tested on real phones:** on a Galaxy S23 Ultra (Android 17), with live recitation, the model downloads and loads

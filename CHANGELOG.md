@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 (8 December 2026)
+
+Docs only, no code changes.
+
+- Tested on an iPhone 12 (iOS 26.6.1, CoreML + CPU): the model loads from storage in 9.9 s, and the benchmark suite
+  passes with 3 of 3 skipped ayahs caught, no false flags and a slowest real-time factor of 0.44
+  (docs/verification.md).
+- README: iOS screenshots, and the tested-on note covers both phones.
+
 ## 0.2.1 (3 December 2026)
 
 - Config plugin, Android fix 5: `libonnxruntimejsi.so` is now built with 16 KB pages
