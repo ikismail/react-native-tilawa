@@ -1,6 +1,6 @@
 # Verification
 
-What has been checked, on which target. Last updated 3 December 2026.
+What has been checked, on which target. Last updated 8 December 2026.
 
 ## Android: Galaxy S23 Ultra (SM-S918B), Android 17
 
@@ -35,13 +35,41 @@ plugged in, 3 December 2026. Real-time factor (RTF) is compute time over audio t
 - Memory peaked at 605–627 MB in every setup (debug build, whole app).
 - Accuracy did not depend on the provider: every skip caught, no false flags on the clean clips.
 
+## iOS: iPhone 12 (iPhone13,2), iOS 26.6.1
+
+Example app, debug build, lite model (`tilawa-v2-lite-c16-l128-int8`), providers `coreml+cpu` (the iOS default), 1 thread.
+Signed with a development team and installed over USB with `xcrun devicectl`.
+
+| Check | Result |
+| --- | --- |
+| Native build | `onnxruntime-react-native` 1.24.3 builds with plugin fixes 1 and 2 (pod mirror, `RCTCxxBridge` shim), Debug and Release |
+| Model and reference download, sha256 | Works |
+| Model load from storage | Ready in 9.9 s (21.9 s on one other cold start) |
+| Test recitations played through a session | Al-'Asr with ayah 2 skipped: confirmed after 12.4 s. An-Nas with ayah 3 skipped: tracker locked and followed to ayah 6, ayah 3 confirmed |
+
+### Benchmark
+
+The same suite as on Android, started without taps: the clips and an `autorun.json` were copied into the app's
+container with `xcrun devicectl device copy to`, and `Documents/bench-results.jsonl` copied back. 8 December 2026,
+phone plugged in.
+
+| Providers × threads | Slowest RTF, throughput / real time | Highlight lag p95 (first 10 s) | Skips caught | False flags | Mistake confirmed after | CPU |
+| --- | --- | --- | --- | --- | --- | --- |
+| coreml+cpu × 1 | 0.33 / 0.44 | 4.4 s (2.9 s) | 3 of 3 | 0 | 4.0–11.6 s | 107–109 % throughput, 42–48 % real time |
+
+- Passes the 0.5 line on a 2020 phone. Throughput RTF 0.255–0.333, real time 0.39–0.44.
+- Memory peaked at 474–562 MB (debug build, whole app).
+- Accuracy and the time to a confirmed mistake match the S23 Ultra clip for clip. So does the highlight lag (median
+  about 0.4 s, p95 up to 4.4 s), which supports the engine-buffering explanation under Known issues.
+- `cpu`-only and more threads were not compared yet.
+
 ## Not yet checked
 
-- iOS on a device.
+- Live microphone recitation and interruptions on iOS: the iPhone 12 run used test recordings.
 - Route changes: switching to a wired or Bluetooth headset during a take.
 - A phone call during a take.
 - Battery drain over a 10-minute take: needs a run with the phone unplugged (wireless adb).
-- A mid-range Android phone and an iPhone 12, which the Phase 0 protocol asks for. The S23 Ultra is a flagship.
+- A mid-range Android phone, which the Phase 0 protocol asks for. The S23 Ultra is a flagship.
 - A release build: memory and speed above are from a debug build.
 
 ## Known issues

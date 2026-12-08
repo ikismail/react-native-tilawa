@@ -18,12 +18,23 @@ validated on devices". This module adds the missing parts around it. It does not
 Version 0.1, [on npm](https://www.npmjs.com/package/react-native-tilawa). iOS and Android, new architecture, Expo SDK 58 /
 React Native 0.88. Web is out of scope, because Tilawa already supports browsers.
 
-**Tested on a real phone:** on a Galaxy S23 Ultra (Android 17), with live recitation, the model downloads and loads
-from storage, the tracker follows the reciter, mistakes are caught, and interruptions are reported. In the benchmark
-suite the lite model checks audio at a real-time factor of 0.25–0.42 on CPU (under the 0.5 target) and caught every
-skipped ayah with no false flags. iOS has not been run on a device yet. Details: [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md).
+**Tested on real phones:** on a Galaxy S23 Ultra (Android 17), with live recitation, the model downloads and loads
+from storage, the tracker follows the reciter, mistakes are caught, and interruptions are reported. On an iPhone 12
+(iOS 26.6.1, CoreML + CPU), the model loads from storage in 9.9 s and the benchmark suite passes. In the suite the lite
+model checks audio at a real-time factor of 0.25–0.42 on the S23 Ultra and 0.26–0.44 on the iPhone 12 (under the 0.5
+target), and on both phones it caught every skipped ayah with no false flags. Details: [docs/verification.md](https://github.com/ikismail/react-native-tilawa/blob/main/docs/verification.md).
 
 ## Screenshots
+
+### iOS
+
+The example app on an iPhone 12 (iOS 26.6.1), playing the benchmark's test recitations through a session:
+
+| Model loaded from storage | A skipped ayah caught | Tracking, with a skipped ayah confirmed |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/ikismail/react-native-tilawa/main/docs/screenshots/ios-model.png" width="260" alt="Model card on iPhone: ready in 9.9 s, lite model on onnxruntime-react-native with coreml+cpu, passage set to Al-'Asr"> | <img src="https://raw.githubusercontent.com/ikismail/react-native-tilawa/main/docs/screenshots/ios-skip.png" width="260" alt="Al-'Asr with ayah 2 skipped: the tracker locked at 103:3:9, the start of ayah 2 is marked, and one skipped passage at 103:2:1 is listed as confirmed after 12.4 s"> | <img src="https://raw.githubusercontent.com/ikismail/react-native-tilawa/main/docs/screenshots/ios-tracking.png" width="260" alt="An-Nas with ayah 3 skipped: the tracker is locked at 114:5:4 and highlights the current word, ayah 3 is marked as a confirmed mistake"> |
+
+### Android
 
 The example app on a Galaxy S23 Ultra (Android 17), with a live recitation:
 
